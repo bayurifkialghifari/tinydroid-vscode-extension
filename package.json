@@ -1,0 +1,190 @@
+{
+  "name": "tinydroid-vscode",
+  "displayName": "Tinydroid Android Tools",
+  "description": "Lightweight Android development in VS Code using Tinydroid (Gradle, Capacitor JS, React Native, Flutter).",
+  "version": "0.1.0",
+  "publisher": "bayurifkialghifari",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bayurifkialghifari/tinydroid-vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:tinydroid.overview",
+    "onCommand:tinydroid.start",
+    "onCommand:tinydroid.run",
+    "onCommand:tinydroid.doctor"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tinydroid",
+          "title": "Tinydroid",
+          "icon": "media/tinydroid.svg"
+        }
+      ]
+    },
+    "views": {
+      "tinydroid": [
+        {
+          "id": "tinydroid.overview",
+          "name": "Device & Actions"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "tinydroid.refresh",
+        "title": "Tinydroid: Refresh Status",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tinydroid.doctor",
+        "title": "Tinydroid: Doctor (Check Environment)",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "tinydroid.setup",
+        "title": "Tinydroid: Setup Tinydroid Binary",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "tinydroid.start",
+        "title": "Tinydroid: Start Device",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tinydroid.startServe",
+        "title": "Tinydroid: Start Device (Web --serve 8080)",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "tinydroid.stop",
+        "title": "Tinydroid: Stop Device",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "tinydroid.build",
+        "title": "Tinydroid: Build APK",
+        "icon": "$(package)"
+      },
+      {
+        "command": "tinydroid.run",
+        "title": "Tinydroid: Run on Tinydroid",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "tinydroid.testUnit",
+        "title": "Tinydroid: Run Unit Tests",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "tinydroid.testInstrumented",
+        "title": "Tinydroid: Run Instrumented Tests",
+        "icon": "$(testing-run-icon)"
+      },
+      {
+        "command": "tinydroid.logcat",
+        "title": "Tinydroid: Logcat (Live)",
+        "icon": "$(output)"
+      },
+      {
+        "command": "tinydroid.logcatErrors",
+        "title": "Tinydroid: Logcat (Errors Only)",
+        "icon": "$(error)"
+      },
+      {
+        "command": "tinydroid.screencap",
+        "title": "Tinydroid: Take Screenshot",
+        "icon": "$(device-camera)"
+      },
+      {
+        "command": "tinydroid.console",
+        "title": "Tinydroid: Open Device Console",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "tinydroid.openStorage",
+        "title": "Tinydroid: Open Device Storage",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "tinydroid.capSync",
+        "title": "Tinydroid: Capacitor Sync Android",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "tinydroid.metro",
+        "title": "Tinydroid: React Native Metro (8081)",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "tinydroid.flutterRun",
+        "title": "Tinydroid: Flutter Run (Hot Reload)",
+        "icon": "$(zap)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tinydroid.refresh",
+          "when": "view == tinydroid.overview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tinydroid.start",
+          "when": "view == tinydroid.overview",
+          "group": "navigation@2"
+        },
+        {
+          "command": "tinydroid.stop",
+          "when": "view == tinydroid.overview",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Tinydroid",
+      "properties": {
+        "tinydroid.command": {
+          "type": "string",
+          "default": "tdroid",
+          "description": "Path or name of the tdroid CLI binary."
+        },
+        "tinydroid.adbPort": {
+          "type": "number",
+          "default": 5555,
+          "description": "ADB port used by Tinydroid."
+        },
+        "tinydroid.variant": {
+          "type": "string",
+          "default": "debug",
+          "enum": ["debug", "profile", "release"],
+          "description": "Default build variant."
+        },
+        "tinydroid.autoRefreshSeconds": {
+          "type": "number",
+          "default": 15,
+          "description": "Auto-refresh interval for device status (0 disables)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0"
+  }
+}
